@@ -1,56 +1,121 @@
-/dvc start
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>DVC Befehlsübersicht</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 2rem;
+    }
 
-Startet eine Sprachchat-Sitzung mit dem ersten verfügbaren Bot.
-Es kann ein paar Sekunden dauern, bis die Sitzung aktiv ist. Danach sollst du dem Voice-Channel beitreten, wie es angezeigt wird.
-Du kannst dann andere Spieler hören und selbst sprechen.
+    h1, h2 {
+      color: #f8fafc;
+    }
 
-Wenn es Probleme gibt, kannst du die Sitzung einfach neu starten, indem du den Befehl erneut ausführst.
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
 
-/dvc stop
+    code {
+      background: #0b1220;
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      color: #93c5fd;
+    }
 
-Beendet die aktuelle Sprachchat-Sitzung und trennt die Verbindung des Bots.
+    .cmd {
+      font-weight: 600;
+      color: #60a5fa;
+    }
 
-Gruppen-System
-/dvc group
+    ul {
+      margin-top: 0.5rem;
+    }
 
-Zeigt alle Gruppen-Funktionen (Liste, erstellen, beitreten, verlassen, entfernen).
+    .note {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
 
-/dvc group list
+<body>
 
-Zeigt alle vorhandenen Gruppen an.
+<h1>DVC Voice Chat Commands</h1>
 
-/dvc group create <name> [password] [type] [persistent]
+<div class="card">
+  <div class="cmd">/dvc start</div>
+  <p>Startet eine Sprachchat-Sitzung mit dem ersten verfügbaren Bot. Danach dem Voice-Channel beitreten.</p>
+  <p class="note">Kann ein paar Sekunden dauern. Bei Problemen einfach erneut ausführen.</p>
+</div>
 
-Erstellt eine neue Gruppe.
+<div class="card">
+  <div class="cmd">/dvc stop</div>
+  <p>Beendet die aktuelle Sprachchat-Sitzung und trennt den Bot.</p>
+</div>
 
-Parameter:
+<h2>Gruppen-System</h2>
 
-name (Pflicht): Name der Gruppe
-password (optional): Passwort der Gruppe (Standard: keins "")
-→ Wenn du nur Typ oder Persistenz ändern willst, aber kein Passwort brauchst, trotzdem "" setzen
-type (optional): Kommunikationsmodus
-normal: Gruppenmitglieder hören Umgebung, aber Außenstehende hören nicht zurück
-open: Beide Seiten hören sich gegenseitig
-isolated: Nur Gruppenmitglieder hören sich gegenseitig
-persistent (optional):
-true: Gruppe bleibt bestehen, auch wenn alle verlassen
-false: Gruppe wird gelöscht, wenn niemand mehr drin ist
-/dvc group join <ID>
+<div class="card">
+  <div class="cmd">/dvc group</div>
+  <p>Zeigt alle Gruppen-Funktionen (Liste, erstellen, joinen, verlassen, entfernen).</p>
+</div>
 
-Tritt einer Gruppe anhand der ID aus der Gruppenliste bei.
+<div class="card">
+  <div class="cmd">/dvc group list</div>
+  <p>Zeigt alle vorhandenen Gruppen.</p>
+</div>
 
-/dvc group info
+<div class="card">
+  <div class="cmd">/dvc group create &lt;name&gt; [password] [type] [persistent]</div>
+  <p>Erstellt eine neue Gruppe.</p>
 
-Zeigt Informationen zur aktuellen Gruppe an, in der du bist.
+  <ul>
+    <li><b>name (Pflicht):</b> Gruppenname</li>
+    <li><b>password (optional):</b> Passwort oder <code>""</code></li>
+    <li><b>type:</b>
+      <ul>
+        <li><code>normal</code> – Umgebung hörbar, aber nicht zurück</li>
+        <li><code>open</code> – beidseitiges Hören</li>
+        <li><code>isolated</code> – nur Gruppenintern</li>
+      </ul>
+    </li>
+    <li><b>persistent:</b> Gruppe bleibt bestehen (true/false)</li>
+  </ul>
+</div>
 
-/dvc group leave
+<div class="card">
+  <div class="cmd">/dvc group join &lt;ID&gt;</div>
+  <p>Tritt einer Gruppe über die ID bei.</p>
+</div>
 
-Verlässt die aktuelle Gruppe.
+<div class="card">
+  <div class="cmd">/dvc group info</div>
+  <p>Zeigt Infos zur aktuellen Gruppe.</p>
+</div>
 
-/dvc group remove <ID>
+<div class="card">
+  <div class="cmd">/dvc group leave</div>
+  <p>Verlässt die aktuelle Gruppe.</p>
+</div>
 
-Entfernt eine permanente Gruppe (nur möglich, wenn keine Spieler mehr drin sind).
+<div class="card">
+  <div class="cmd">/dvc group remove &lt;ID&gt;</div>
+  <p>Entfernt eine persistente Gruppe (nur wenn leer).</p>
+</div>
 
-/dvc togglewhisper
+<div class="card">
+  <div class="cmd">/dvc togglewhisper</div>
+  <p>Aktiviert/Deaktiviert den Whisper-Modus.</p>
+</div>
 
-Aktiviert oder deaktiviert Flüstermodus (Whisper).
+</body>
+</html>
