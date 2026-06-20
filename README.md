@@ -1,2 +1,3 @@
 # minecraft-kirchen-lieder
-A resource pack for my minecraft server
+Max-mincraft.hostmc.de
+https://servers.byteblitz.de/server/minecraft-jsg
