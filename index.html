@@ -1,0 +1,56 @@
+/dvc start
+
+Startet eine Sprachchat-Sitzung mit dem ersten verfügbaren Bot.
+Es kann ein paar Sekunden dauern, bis die Sitzung aktiv ist. Danach sollst du dem Voice-Channel beitreten, wie es angezeigt wird.
+Du kannst dann andere Spieler hören und selbst sprechen.
+
+Wenn es Probleme gibt, kannst du die Sitzung einfach neu starten, indem du den Befehl erneut ausführst.
+
+/dvc stop
+
+Beendet die aktuelle Sprachchat-Sitzung und trennt die Verbindung des Bots.
+
+Gruppen-System
+/dvc group
+
+Zeigt alle Gruppen-Funktionen (Liste, erstellen, beitreten, verlassen, entfernen).
+
+/dvc group list
+
+Zeigt alle vorhandenen Gruppen an.
+
+/dvc group create <name> [password] [type] [persistent]
+
+Erstellt eine neue Gruppe.
+
+Parameter:
+
+name (Pflicht): Name der Gruppe
+password (optional): Passwort der Gruppe (Standard: keins "")
+→ Wenn du nur Typ oder Persistenz ändern willst, aber kein Passwort brauchst, trotzdem "" setzen
+type (optional): Kommunikationsmodus
+normal: Gruppenmitglieder hören Umgebung, aber Außenstehende hören nicht zurück
+open: Beide Seiten hören sich gegenseitig
+isolated: Nur Gruppenmitglieder hören sich gegenseitig
+persistent (optional):
+true: Gruppe bleibt bestehen, auch wenn alle verlassen
+false: Gruppe wird gelöscht, wenn niemand mehr drin ist
+/dvc group join <ID>
+
+Tritt einer Gruppe anhand der ID aus der Gruppenliste bei.
+
+/dvc group info
+
+Zeigt Informationen zur aktuellen Gruppe an, in der du bist.
+
+/dvc group leave
+
+Verlässt die aktuelle Gruppe.
+
+/dvc group remove <ID>
+
+Entfernt eine permanente Gruppe (nur möglich, wenn keine Spieler mehr drin sind).
+
+/dvc togglewhisper
+
+Aktiviert oder deaktiviert Flüstermodus (Whisper).
